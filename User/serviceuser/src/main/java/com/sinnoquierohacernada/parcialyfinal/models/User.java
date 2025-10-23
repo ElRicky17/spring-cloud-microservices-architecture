@@ -18,7 +18,7 @@ public class User {
     @Column(unique = true, nullable = false)
     private String email;
 
-    @JsonIgnore  // NO serializar la contraseña en JSON
+    @JsonIgnore
     private String password;
 
 

@@ -23,7 +23,7 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         String path = exchange.getRequest().getURI().getPath();
 
-        // Permitir /auth/** sin token
+
         if (path.startsWith("/auth/")) {
             return chain.filter(exchange);
         }
@@ -42,12 +42,12 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
             return exchange.getResponse().setComplete();
         }
 
-        // Token válido → continuar con la ruta
+
         return chain.filter(exchange);
     }
 
     @Override
     public int getOrder() {
-        return -1; // Se ejecuta antes que otros filtros
+        return -1;
     }
 }

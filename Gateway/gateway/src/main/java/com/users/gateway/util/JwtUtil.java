@@ -9,7 +9,7 @@ import java.security.Key;
 @Component
 public class JwtUtil {
 
-    private final String SECRET = "claveSuperSecretaParaElProyecto123456789"; // debe ser la misma que tu microservicio auth
+    private final String SECRET = "claveSuperSecretaParaElProyecto123456789";
     private final Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
 
     public boolean validateToken(String token) {
