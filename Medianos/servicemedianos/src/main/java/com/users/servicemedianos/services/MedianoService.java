@@ -5,6 +5,7 @@ import com.users.servicemedianos.dto.MedianoDTO;
 import com.users.servicemedianos.dto.Response;
 import com.users.servicemedianos.model.Mediano;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -12,6 +13,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class MedianoService implements MedianoServiceInterface {
 
     private final MedianoRepository medianoRepository;
@@ -69,4 +71,10 @@ public class MedianoService implements MedianoServiceInterface {
                 .message("Mediano eliminado exitosamente")
                 .build();
     }
+
+    @Override
+    public Boolean medianoExists(String medianoId) {
+        return  medianoRepository.existsById(medianoId);
+    }
+
 }

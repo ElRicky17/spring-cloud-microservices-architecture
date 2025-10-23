@@ -9,4 +9,5 @@ public interface MedianoServiceInterface {
     Response<?> createMediano(MedianoDTO medianoDTO);
     Response<List<MedianoDTO>> getMedianos();
     Response<?> deleteMedianoById(String id);
+    Boolean medianoExists(String medianoId);
 }

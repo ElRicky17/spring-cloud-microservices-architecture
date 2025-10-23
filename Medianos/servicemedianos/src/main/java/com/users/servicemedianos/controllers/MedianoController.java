@@ -31,4 +31,8 @@ public class MedianoController {
         return ResponseEntity.ok(medianoService.deleteMedianoById(medianoId));
 
     }
+    @GetMapping("/exists/{id}")
+    public Boolean existsMedianoById(@PathVariable String id) {
+        return medianoService.medianoExists(id);
+    }
 }
